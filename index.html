@@ -280,10 +280,45 @@
             <a href="#flow" class="hover:text-[var(--main-navy)] transition">施術までの流れ</a>
             <a href="#access" class="hover:text-[var(--main-navy)] transition">アクセス</a>
           </nav>
-          <a href="#final-cta" class="bg-[var(--main-navy)] text-white px-4 py-1.5 rounded-full text-[10px] font-bold hover:bg-opacity-90 transition shadow-md">無料相談予約</a>
+          <a href="#final-cta" class="bg-[var(--cta-green)] text-white px-4 py-1.5 rounded-full text-[10px] font-bold hover:bg-opacity-90 transition shadow-md">無料カウンセリング予約</a>
         </div>
+
+        <!-- Hamburger button (SP/タブレット: lg未満で表示) -->
+        <button id="hamburger"
+                class="lg:hidden w-9 h-9 flex flex-col justify-center items-center gap-[5px] relative z-10"
+                aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="block w-5 h-0.5 bg-[var(--main-navy)] transition-transform"></span>
+          <span class="block w-5 h-0.5 bg-[var(--main-navy)] transition-opacity"></span>
+          <span class="block w-5 h-0.5 bg-[var(--main-navy)] transition-transform"></span>
+        </button>
       </div>
     </header>
+
+    <!-- Mobile menu drawer (SP/タブレット) — header の外に配置（backdrop-blur が fixed 包含ブロックを生成するのを回避） -->
+    <nav id="mobile-menu"
+         class="lg:hidden fixed inset-x-0 bottom-0 top-10 bg-white translate-x-full transition-transform duration-300 ease-out overflow-y-auto z-[95]"
+         aria-label="モバイルナビ" aria-hidden="true">
+      <ul class="flex flex-col p-6 gap-1 text-base">
+        <li><a href="#case-study" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>症例</a></li>
+        <li><a href="#promises"   class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>特徴</a></li>
+        <li><a href="#doctors"    class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>医師紹介</a></li>
+        <li><a href="#menu"       class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>料金</a></li>
+        <li><a href="#flow"       class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>施術までの流れ</a></li>
+        <li><a href="#access"     class="block py-3 border-b border-gray-100 text-gray-700 hover:text-[var(--main-navy)]" data-menu-link>アクセス</a></li>
+        <li class="mt-4">
+          <!-- <a href="#final-cta" class="block text-center px-6 py-3 rounded-full bg-[var(--cta-green)] text-white font-bold shadow-md" data-menu-link>無料カウンセリング予約</a> -->
+          <a href="#" class="flex items-center justify-between bg-[var(--cta-green)] hover:bg-[#00D664] transition-all py-2 px-1 rounded-full group/btn shadow-lg transform hover:-translate-y-1">
+                    <span class="w-10 h-10 bg-white/20 mr-2 rounded-full flex items-center justify-center text-white ml-1">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                    </span>
+                    <span class="text-white font-black text-xl md:text-1xl flex-1 text-center">無料カウンセリング予約</span>
+                    <span class="text-white/35 mr-3 ml-2 group-hover/btn:translate-x-1 transition-transform">▶</span>
+                  </a>
+        </li>
+      </ul>
+    </nav>
     <!-- 2. Hero Visual (First View) - Fixed Layout -->
     <section id="hero" class="relative overflow-hidden pt-12 md:pt-16 pb-16 md:pb-0 md:mb-32 bg-[#DEEFF6]">
       <div class="container mx-auto px-6 relative z-10">
@@ -318,7 +353,15 @@
             </div>
             <!-- CTAエリア -->
             <div class="relative z-30 hidden md:flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
-              <a href="#booking" class="px-12 py-5 bg-[var(--cta-green)] text-white text-lg font-black rounded-full shadow-lg shadow-green-100 hover:bg-[#00D664] transition-all duration-300"> 無料カウンセリング予約 </a>
+              <a href="#" class="flex items-center justify-between bg-[var(--cta-green)] hover:bg-[#00D664] transition-all py-2 px-1 rounded-full group/btn shadow-lg transform hover:-translate-y-1">
+                    <span class="w-10 h-10 bg-white/20 mr-2 rounded-full flex items-center justify-center text-white ml-1">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                    </span>
+                    <span class="text-white font-black text-xl md:text-1xl flex-1 text-center">無料カウンセリング予約</span>
+                    <span class="text-white/35 mr-3 ml-2 group-hover/btn:translate-x-1 transition-transform">▶</span>
+                  </a>
               <div class="text-left hidden sm:block">
                 <p class="text-[var(--main-navy)] font-bold text-[10px] tracking-widest uppercase mb-0.5">Clinic Policy</p>
                 <p class="text-gray-600 text-[10px] leading-tight">無理な勧誘は一切ありません。<br />まずはご相談から。</p>
@@ -381,8 +424,8 @@
           <!-- 施術カテゴリータブ -->
           <div class="flex flex-wrap justify-center gap-3 mb-12">
             <button data-tab="tab1" class="tab-btn px-8 py-3 rounded-full font-bold transition-all bg-[var(--main-navy)] text-white shadow-lg shadow-blue-100">脂肪溶解注射</button>
-            <button data-tab="tab2" class="tab-btn px-8 py-3 rounded-full font-bold transition-all bg-gray-50 text-gray-400 hover:bg-gray-100 border border-gray-100">エラ改善注射</button>
-            <button data-tab="tab3" class="tab-btn px-8 py-3 rounded-full font-bold transition-all bg-gray-50 text-gray-400 hover:bg-gray-100 border border-gray-100">脂肪吸引</button>
+            <button data-tab="tab2" class="tab-btn px-8 py-3 rounded-full font-bold transition-all bg-gray-50 text-gray-400 border border-gray-100">エラ改善注射</button>
+            <button data-tab="tab3" class="tab-btn px-8 py-3 rounded-full font-bold transition-all bg-gray-50 text-gray-400 border border-gray-100">脂肪吸引</button>
           </div>
           <!-- 症例カード本体 -->
           <div class="max-w-6xl mx-auto">
@@ -1910,6 +1953,7 @@
       <div class="md:hidden fixed bottom-0 left-0 w-full z-50 py-3 px-4 flex gap-3 backdrop-blur-sm" style="background-color: rgba(var(--main-navy-rgb, 0, 48, 96), 0.2)">
         <a href="tel:0000000000" class="bg-[var(--main-navy)] flex-1 border border-white/40 text-white py-3 rounded-xl text-center text-xs font-bold"> 電話相談 </a>
         <a href="#" class="flex-[2] bg-[var(--cta-green)] text-white py-3 rounded-xl text-center text-xs font-bold shadow-lg"> 無料カウンセリング予約 </a>
+        
       </div>
     </main>
     <script>
@@ -1966,6 +2010,33 @@
       btn.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+
+      // hamburger-toggle（SP/タブレット用ナビ開閉）
+      (function () {
+        var hbtn  = document.getElementById("hamburger");
+        var menu  = document.getElementById("mobile-menu");
+        if (!hbtn || !menu) return;
+        var bars  = hbtn.querySelectorAll("span");
+        var links = menu.querySelectorAll("[data-menu-link]");
+        var open  = false;
+        var toggle = function (state) {
+          open = typeof state === "boolean" ? state : !open;
+          hbtn.setAttribute("aria-expanded", String(open));
+          menu.setAttribute("aria-hidden", String(!open));
+          menu.classList.toggle("translate-x-full", !open);
+          document.body.style.overflow = open ? "hidden" : "";
+          bars[0].style.transform = open ? "translateY(7px) rotate(45deg)"  : "";
+          bars[1].style.opacity   = open ? "0" : "";
+          bars[2].style.transform = open ? "translateY(-7px) rotate(-45deg)" : "";
+        };
+        hbtn.addEventListener("click", function () { toggle(); });
+        links.forEach(function (a) {
+          a.addEventListener("click", function () { toggle(false); });
+        });
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && open) toggle(false);
+        });
+      })();
     </script>
   </body>
 </html>
